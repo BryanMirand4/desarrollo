@@ -1,0 +1,215 @@
+/* CSS_estilo_2.css - Estilo Clásico y Corporativo */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', serif;
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.header h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.header p {
+    font-size: 1.1em;
+    font-style: italic;
+}
+
+.style-selector {
+    background: #34495e;
+    border: 3px solid #2c3e50;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.style-selector h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.style-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-style {
+    padding: 8px 16px;
+    border: 2px solid #ecf0f1;
+    background: #ecf0f1;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.btn-style:hover {
+    background: #bdc3c7;
+    border-color: #95a5a6;
+}
+
+.btn-style.active {
+    background: #e74c3c;
+    border-color: #c0392b;
+    color: white;
+}
+
+.login-container {
+    background: white;
+    border: 3px solid #34495e;
+    padding: 40px;
+    box-shadow: 5px 5px 0px #2c3e50;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    font-size: 1.6em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #34495e;
+    padding-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #bdc3c7;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #34495e;
+    background: #ecf0f1;
+}
+
+.form-group input:hover {
+    border-color: #95a5a6;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #34495e;
+    color: white;
+    border: 2px solid #2c3e50;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease;
+    letter-spacing: 1px;
+}
+
+.btn-login:hover {
+    background: #2c3e50;
+}
+
+.btn-login:active {
+    background: #1a252f;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 2px solid;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+.message.success {
+    background: #d5f4e6;
+    color: #27ae60;
+    border-color: #27ae60;
+}
+
+.message.error {
+    background: #fadbd8;
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+    
+    .login-container {
+        padding: 30px;
+        margin: 10px;
+        box-shadow: 3px 3px 0px #2c3e50;
+    }
+    
+    .style-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-style {
+        width: 150px;
+        margin-bottom: 5px;
+    }
+    
+    .login-form h2 {
+        font-size: 1.4em;
+    }
+}

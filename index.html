@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login - UMG</title>
+    
+    <!-- Enlaces a hojas de estilo externas -->
+    <link rel="stylesheet" href="CSS_estilo_1.css" id="style1-link">
+    <link rel="stylesheet" href="CSS_estilo_2.css" id="style2-link" disabled>
+</head>
+<body>
+    <div class="header">
+        <h1>Sistema de Acceso UMG</h1>
+        <p>PRIMER EXAMEN PARCIAL - DESARROLLO WEB</p>
+    </div>
+    
+    <div class="style-selector">
+        <h3>Seleccionar Estilo</h3>
+        <div class="style-buttons">
+            <button class="btn-style active" onclick="changeStyle('style1')">PRIMER ESTILO</button>
+            <button class="btn-style" onclick="changeStyle('style2')">SEGUNDO ESTILO</button>
+            <button class="btn-style" onclick="changeStyle('none')">SIN ESTILOS</button>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <h2>Iniciar Sesión</h2>
+            
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">Ingresar</button>
+            
+            <div id="message" class="message"></div>
+        </form>
+    </div>
+    
+    <script>
+        // Credenciales predefinidas
+        const validCredentials = {
+            username: 'umg',
+            password: 'admin'
+        };
+        
+        // Variable para almacenar el estilo actual
+        let currentStyle = 'style1';
+        
+        // Función para cambiar estilos
+        function changeStyle(styleName) {
+            const style1Link = document.getElementById('style1-link');
+            const style2Link = document.getElementById('style2-link');
+            const buttons = document.querySelectorAll('.btn-style');
+            
+            // Remover clase active de todos los botones
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (styleName === 'style1') {
+                style1Link.disabled = false;
+                style2Link.disabled = true;
+                buttons[0].classList.add('active');
+                currentStyle = 'style1';
+            } else if (styleName === 'style2') {
+                style1Link.disabled = true;
+                style2Link.disabled = false;
+                buttons[1].classList.add('active');
+                currentStyle = 'style2';
+            } else if (styleName === 'none') {
+                style1Link.disabled = true;
+                style2Link.disabled = true;
+                buttons[2].classList.add('active');
+                currentStyle = 'none';
+            }
+        }
+        
+        // Función para manejar el login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const messageDiv = document.getElementById('message');
+            
+            // Validar credenciales
+            if (username === validCredentials.username && password === validCredentials.password) {
+                showMessage('¡Login exitoso! Bienvenido al sistema UMG.', 'success');
+                
+                // Opcional: limpiar el formulario después del login exitoso
+                setTimeout(() => {
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                }, 2000);
+            } else {
+                showMessage('Error: Usuario o contraseña incorrectos. Intente nuevamente.', 'error');
+                
+                // Limpiar campos después de error
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('username').focus();
+            }
+        }
+        
+        // Función para mostrar mensajes
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            // Mostrar mensaje con animación
+            setTimeout(() => {
+                messageDiv.classList.add('show');
+            }, 100);
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Agregar evento para detectar Enter en los campos
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        handleLogin(e);
+                    }
+                });
+            });
+            
+            // Enfocar el campo de usuario al cargar
+            document.getElementById('username').focus();
+        });
+        
+        // Información de ayuda para el usuario
+        console.log('=== INFORMACIÓN DEL SISTEMA ===');
+        console.log('Usuario válido: umg');
+        console.log('Contraseña válida: admin');
+        console.log('Puedes cambiar entre los estilos usando los botones superiores');
+        console.log('===========================');
+    </script>
+</body>
+</html>
